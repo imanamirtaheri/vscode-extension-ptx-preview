@@ -1,0 +1,14 @@
+# Source files (compiled output in out/ is included)
+src/**
+tsconfig.json
+
+# Build tooling
+node_modules/**
+!node_modules/adm-zip/**
+
+# Old vsix artefacts
+*.vsix
+
+# Dev config
+.vscode/**
+.gitignore

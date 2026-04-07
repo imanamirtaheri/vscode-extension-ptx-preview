@@ -1,0 +1,110 @@
+{
+    "name": "ptx-preview",
+    "displayName": "PTX Preview",
+    "description": "Preview OTX files inside PTX archives",
+    "version": "1.0.0",
+    "publisher": "ImanAmirtaheri",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/imanamirtaheri/vscode-extension-ptx-preview"
+    },
+    "homepage": "https://github.com/imanamirtaheri/vscode-extension-ptx-preview#readme",
+    "bugs": {
+        "url": "https://github.com/imanamirtaheri/vscode-extension-ptx-preview/issues"
+    },
+    "icon": "media/icon.png",
+    "galleryBanner": {
+        "color": "#1e1e2e",
+        "theme": "dark"
+    },
+    "categories": ["Other"],
+    "keywords": ["ptx", "otx", "automotive", "diagnostic", "archive"],
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "main": "./out/extension.js",
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "package": "vsce package"
+    },
+    "dependencies": {
+        "adm-zip": "^0.5.17"
+    },
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "ptx-preview-container",
+                    "title": "PTX Preview",
+                    "icon": "media/ptx.svg"
+                }
+            ]
+        },
+        "views": {
+            "ptx-preview-container": [
+                {
+                    "id": "ptxPreviewView",
+                    "name": "PTX Contents",
+                    "when": "ptxPreview.hasPtx"
+                }
+            ]
+        },
+        "customEditors": [
+            {
+                "viewType": "ptx-preview.ptx",
+                "displayName": "PTX Preview",
+                "selector": [
+                    {
+                        "filenamePattern": "*.ptx"
+                    }
+                ],
+                "priority": "default"
+            }
+        ],
+        "commands": [
+            {
+                "command": "ptxPreview.showPTXTree",
+                "title": "Show PTX Preview"
+            }
+        ],
+        "configuration": {
+            "title": "PTX Preview",
+            "properties": {
+                "ptxPreview.mode": {
+                    "type": "string",
+                    "enum": ["panel", "direct"],
+                    "enumDescriptions": [
+                        "Show the PTX Preview panel in the activity bar with the full file tree",
+                        "Open the main OTX file directly — no panel, no icon, as if the PTX were the OTX"
+                    ],
+                    "default": "direct",
+                    "description": "Controls how a PTX file is displayed when opened"
+                }
+            }
+        },
+        "menus": {
+            "explorer/context": [
+                {
+                    "command": "ptxPreview.showPTXTree",
+                    "when": "resourceExtname == .ptx",
+                    "group": "navigation"
+                }
+            ]
+        }
+    },
+    "activationEvents": [
+        "onCustomEditor:ptx-preview.ptx",
+        "onView:ptxPreviewView"
+    ],
+    "devDependencies": {
+        "@types/adm-zip": "^0.5.8",
+        "@types/node": "^25.5.2",
+        "@types/vscode": "^1.80.0",
+        "@vscode/test-electron": "^2.5.2",
+        "typescript": "^6.0.2",
+        "vsce": "^2.15.0",
+        "vscode": "^1.1.37"
+    }
+}
